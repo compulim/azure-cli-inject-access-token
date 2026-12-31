@@ -66,7 +66,7 @@ Azure CLI and MSAL support many scenarios. However, due to limited resources, we
 
 The followings are our core scenarios:
 
-- Access token source
+- Obtaining the access token
    - Access token from `az account get-access-token` with optional scope
    - Access token from Azure SDK for JavaScript
       - `new ManagedIdentityCredential(...).getToken()` with optional scope
