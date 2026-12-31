@@ -23,7 +23,7 @@ Then, run the following command.
 ```
 npx azure-cli-inject-access-token@<version> \
   --access-token <access token> \
-  --subscription-id <subscription id>
+  --subscription <subscription id>
 ```
 
 ## Behaviors
