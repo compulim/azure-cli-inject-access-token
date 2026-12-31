@@ -29,15 +29,9 @@ const {
 
 const AZ_CLI_CLIENT_ID = '04b07795-8ddb-461a-bbee-02f9e1bf7b46';
 
-const OUR_ACCOUNT_SOURCE = 'urn:ietf:params:oauth:grant-type:device_code';
-const OUR_AUTHORITY_TYPE = 'MSSTS';
-
-type OurAccountSource = typeof OUR_ACCOUNT_SOURCE;
-type OurAuthorityType = typeof OUR_AUTHORITY_TYPE;
-
 type OurMSALTokenCacheAccount = MSALTokenCacheAccount & {
-  authority_type: OurAuthorityType;
-  account_source: OurAccountSource;
+  authority_type: 'MSSTS';
+  account_source: 'urn:ietf:params:oauth:grant-type:device_code';
 };
 
 type MSALTokenCacheAccount = {
