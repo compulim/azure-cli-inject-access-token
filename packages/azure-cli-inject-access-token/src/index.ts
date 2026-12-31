@@ -8,8 +8,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-const AZURE_PROFILE_PATH = join(homedir(), '.azure', 'azureProfile.json');
-const MSAL_TOKEN_CACHE_PATH = join(homedir(), '.azure', 'msal_token_cache.json');
+const AZURE_CONFIG_DIR = process.env['AZURE_CONFIG_DIR'] || join(homedir(), '.azure');
+const AZURE_PROFILE_PATH = join(AZURE_CONFIG_DIR, 'azureProfile.json');
+const MSAL_TOKEN_CACHE_PATH = join(AZURE_CONFIG_DIR, 'msal_token_cache.json');
 
 const {
   accessToken: ACCESS_TOKEN,
