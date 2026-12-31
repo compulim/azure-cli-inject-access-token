@@ -72,7 +72,7 @@ The followings are our core scenarios:
       - `new ManagedIdentityCredential(...).getToken()` with optional scope
    - Access token obtained from interactive login
    - Access token obtained from user-managed identity
-- Using the token
+- Using the access token
    - Azure Resource Manager (ARM) scope (both https://management.azure.com/ and https://management.core.windows.net/)
       - `az account list` to list all subscriptions
       - `az deployment` to deploy Bicep
