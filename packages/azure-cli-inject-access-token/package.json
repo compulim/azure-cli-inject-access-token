@@ -5,12 +5,16 @@
   "publishConfig": {
     "access": "public"
   },
+  "type": "module",
+  "bin": {
+    "azure-cli-inject-access-token": "./azure-cli-inject-access-token.js"
+  },
   "main": "./dist/index.js",
   "typings": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "import": "./dist/index.js"
     }
   },
   "files": [
@@ -66,5 +70,9 @@
     "typescript": "^6.0.3"
   },
   "license": "MIT",
-  "pinDependencies": {}
+  "pinDependencies": {},
+  "dependencies": {
+    "commander": "^15.1.0",
+    "jose": "^6.3.1"
+  }
 }
