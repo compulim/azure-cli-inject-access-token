@@ -1,7 +1,7 @@
 {
   "name": "azure-cli-inject-access-token",
   "version": "0.0.0-0",
-  "description": "Preloads access token into Azure CLI (Linux only).",
+  "description": "Preloads access token into Azure CLI and MSAL (Linux only).",
   "publishConfig": {
     "access": "public"
   },
