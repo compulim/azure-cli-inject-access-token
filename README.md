@@ -73,10 +73,10 @@ The followings are our core scenarios:
    - Access token obtained from interactive login
    - Access token obtained from user-managed identity
 - Using the access token
-   - Azure Resource Manager (ARM) scope (both https://management.azure.com/ and https://management.core.windows.net/)
+   - Azure Resource Manager (ARM) scope (both https://management.azure.com/.default and https://management.core.windows.net/.default)
       - `az account list` to list all subscriptions
       - `az deployment` to deploy Bicep
-   - Storage Account scope (https://storage.azure.com/)
+   - Storage Account scope (https://storage.azure.com/.default)
       - [AzCopy](https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10)
 
 ### Does it support refresh token?
