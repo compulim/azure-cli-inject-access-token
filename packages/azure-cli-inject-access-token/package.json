@@ -1,7 +1,7 @@
 {
   "name": "azure-cli-inject-access-token",
   "version": "0.0.0-0",
-  "description": "Preloads access token into Azure CLI and MSAL (Linux only).",
+  "description": "Preloads access token into Azure CLI and Microsoft Authentication Library (MSAL) on Linux.",
   "publishConfig": {
     "access": "public"
   },
@@ -20,6 +20,15 @@
   "files": [
     "./*.js",
     "./dist/"
+  ],
+  "keywords": [
+    "access token",
+    "az cli",
+    "azure cli",
+    "managed identity",
+    "msal",
+    "msi",
+    "token cache"
   ],
   "scripts": {
     "build": "tsup",

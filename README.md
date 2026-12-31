@@ -1,10 +1,10 @@
 # `azure-cli-inject-access-token`
 
-Preloads access token into Azure CLI and MSAL (Linux only).
+Preloads access token into [Azure CLI](https://github.com/Azure/azure-cli) and [Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/en-us/entra/identity-platform/msal-overview) on Linux.
 
 ## Background
 
-> Access token is a critical security key to your system. Before using this tool, please review our code and pin down on a specific version.
+> Access token is a critical security key to your system. Before using this tool, please review our code and pin down to a specific version.
 
 Azure CLI only supports a handful of authentication, including interactive, managed identity, service principal, etc. However, it does not support access token.
 
@@ -14,7 +14,7 @@ Every access token has a relatively short expiry. Make sure to preload a new acc
 
 ## How to use?
 
-> Prerequisite: install [Azure CLI](https://github.com/Azure/azure-cli) and **run it once**.
+> Prerequisite: [install Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest) and **run it once** for initialization.
 
 Get an access token via Azure SDK or by running `az account get-access-token`.
 
@@ -31,10 +31,11 @@ npx azure-cli-inject-access-token@<version> \
 ### What files and sections are being touched?
 
 - `~/.azure/azureProfile.json`, contains list of subscriptions
-   - The `subscriptions` array will be modified, others will be kept as-is
+   - The `subscriptions` array will be updated
+   - Others will be kept as-is
 - `~/.azure/msal_token_store.json` contains access token, account information, ID token, refresh token, etc.
-   - The `Account` map will be modified
-   - The `AccessToken` map will be modified
+   - The `Account` map will be updated
+   - The `AccessToken` map will be updated
    - Others will be kept as-is
 
 ### Why subscription ID is required?
@@ -43,9 +44,9 @@ npx azure-cli-inject-access-token@<version> \
 
 The subscription ID is used by MSAL consumer to find the access token given a subscription ID.
 
-### Error message saying `azureProfile.json` is not found?
+### Error message saying `azureProfile.json` is not found
 
-Run Azure CLI once. It will initialize the `~/.azure` folder.
+After Azure CLI is installed, run it once. It will initialize the `~/.azure` folder.
 
 ### Does it support AZURE_CONFIG_DIR environment variable?
 
@@ -57,7 +58,7 @@ Yes.
 
 1. Run `az account get-access-token --scope https://storage.azure.com/.default` to obtain an access token with Storage Account scope
 2. Run `npx azure-cli-inject-access-token@<version> ...` to preload the access token into MSAL token cache
-3. Run `AZCOPY_AUTO_LOGIN_TYPE=AZCLI azcopy sync ...` to instruct AzCopy to use access token from Azure CLI
+3. Run `AZCOPY_AUTO_LOGIN_TYPE=AZCLI azcopy sync ...` to instruct AzCopy to read access token from Azure CLI
 
 ### What scenarios are supported?
 
